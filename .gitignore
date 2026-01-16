@@ -1,0 +1,20 @@
+# Compiled shared libraries
+*.so
+*.dylib
+*.dll
+
+# Object files
+*.o
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
