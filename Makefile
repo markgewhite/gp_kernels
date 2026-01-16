@@ -3,15 +3,13 @@ CFLAGS = -Wall -Wextra -O2 -fPIC
 LDFLAGS = -shared -lm
 
 # Output shared library
-ifeq ($(shell uname), Linux)
-	LIB_EXT = .so
-else ifeq ($(shell uname), Darwin)
+ifeq ($(shell uname), Darwin)
 	LIB_EXT = .dylib
 else
 	LIB_EXT = .dll
 endif
 
-TARGET = libgpkernels$(LIB_EXT)
+TARGET = lib_gpkernels$(LIB_EXT)
 
 all: $(TARGET)
 

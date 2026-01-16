@@ -14,7 +14,7 @@ double sq_dist(
     return sum;
 }
 
-void rbf_exponential_kernel(
+void rbf_kernel(
     const double *x, 
     int n, 
     int d, 

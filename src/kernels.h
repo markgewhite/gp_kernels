@@ -2,7 +2,7 @@
 #define KERNELS_H
 
 // Squared Exponential Kernel
-void rbf_exponential_kernel(
+void rbf_kernel(
     const double *x,    // n x d input matrix (row-major) 
     int n,              // number of data points
     int d,              // number of dimensions
