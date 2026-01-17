@@ -18,3 +18,6 @@ venv/
 
 # macOS
 .DS_Store
+
+# Other
+c_crash_course_project.md
