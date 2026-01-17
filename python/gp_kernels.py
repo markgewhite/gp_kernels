@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Literal
 
 # Load the shared C library
-_lib_path = Path(__file__).parent.parent / "lib_gpkernels.dylib"
+_lib_path = Path(__file__).parent.parent / "build" / "lib_gpkernels.dylib"
 _lib = ctypes.CDLL(str(_lib_path))
 
 # Define functions signatures

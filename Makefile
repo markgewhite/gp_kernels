@@ -9,7 +9,7 @@ else
 	LIB_EXT = .dll
 endif
 
-TARGET = lib_gpkernels$(LIB_EXT)
+TARGET = build/lib_gpkernels$(LIB_EXT)
 
 all: $(TARGET)
 
