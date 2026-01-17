@@ -18,8 +18,6 @@ def benchmark_kernel(kernel_name: str,
     
     x = np.random.rand(n_points, n_dims)  # n_points samples, 5 features
 
-    # Warm up
-
     if kernel_name == "rbf":
         # Benchmark C implementation
         _ = rbf_kernel(x, sigma, length_scale) # warm up
@@ -48,7 +46,7 @@ def benchmark_kernel(kernel_name: str,
         c_time = end_c - start_c
 
         # Benchmark Python implementation
-        kernel_py = Matern(length_scale=length_scale)
+        kernel_py = Matern(length_scale=length_scale, nu=2.5)
         _ = kernel_py(x)  # warm up
         start_py = time.time()
         for _ in range(n_runs):
@@ -59,6 +57,12 @@ def benchmark_kernel(kernel_name: str,
     else:
         raise ValueError("Unknown kernel name")
 
+    # Verify correctness
+    # Compare based on absolute difference
+    max_diff = np.max(np.abs(K_c - K_py))
+    if max_diff > 1e-8:
+        raise ValueError(f"Kernels ({kernel_name}) do not match! Max difference: {max_diff}")
+            
     return {
         'n_points': n_points,
         'n_dims': n_dims,
