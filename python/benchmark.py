@@ -74,8 +74,10 @@ def main():
     test_cases = [
         ("rbf", 100, 5, 1.0, 1.0),
         ("rbf", 500, 5, 1.0, 1.0),
+        ("rbf", 1000, 5, 1.0, 1.0),
         ("matern", 100, 5, 1.0, 1.0),
-        ("matern", 500, 5, 1.0, 1.0)
+        ("matern", 500, 5, 1.0, 1.0),
+        ("matern", 1000, 5, 1.0, 1.0)
     ]
 
     print(f"{'Kernel':<10} {'Points':<10} {'Dims':<10} {'C Time (ms)':<15} {'Python Time (ms)':<20} {'Speedup':<10}")
